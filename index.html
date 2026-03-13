@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>جدول المهام</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:#0f172a;
+font-family:sans-serif;
+color:white;
+text-align:center;
+}
+
+h1{
+color:#38bdf8;
+margin:15px 0;
+font-size:20px;
+}
+
+#weekName{
+width:90%;
+padding:10px;
+border:none;
+border-radius:8px;
+background:#1e293b;
+color:white;
+margin-bottom:10px;
+}
+
+table{
+width:100vw;
+table-layout:fixed;
+border-collapse:collapse;
+background:#1e293b;
+}
+
+th{
+background:#334155;
+font-size:12px;
+}
+
+th,td{
+border:1px solid #475569;
+padding:8px;
+font-size:12px;
+}
+
+.task{
+font-weight:bold;
+cursor:pointer;
+}
+
+input[type="checkbox"]{
+transform:scale(1.2);
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>📅 جدول المهام</h1>
+
+<input id="weekName" placeholder="اسم الأسبوع">
+
+<table id="table">
+
+<tr>
+<th></th>
+<th>الاثنين</th>
+<th>الثلاثاء</th>
+<th>الأربعاء</th>
+<th>الخميس</th>
+<th>الجمعة</th>
+<th>السبت</th>
+<th>الأحد</th>
+</tr>
+
+</table>
+
+<script>
+
+let tasks=["مهمة 1","مهمة 2","مهمة 3","مهمة 4","hh"];
+let table=document.getElementById("table");
+
+function createTable(){
+
+for(let i=0;i<tasks.length;i++){
+
+let row=document.createElement("tr");
+
+let task=document.createElement("td");
+task.innerText=tasks[i];
+task.className="task";
+
+task.onclick=function(){
+
+let newName=prompt("غير اسم المهمة",tasks[i]);
+
+if(newName){
+tasks[i]=newName;
+saveTasks();
+create();
+}
+
+};
+
+row.appendChild(task);
+
+for(let d=0;d<7;d++){
+
+let cell=document.createElement("td");
+
+let box=document.createElement("input");
+box.type="checkbox";
+
+let key="task"+i+"day"+d;
+
+box.checked=localStorage.getItem(key)=="true";
+
+box.onchange=function(){
+localStorage.setItem(key,box.checked);
+};
+
+cell.appendChild(box);
+row.appendChild(cell);
+
+}
+
+table.appendChild(row);
+
+}
+
+}
+
+function saveTasks(){
+localStorage.setItem("tasks",JSON.stringify(tasks));
+}
+
+function loadTasks(){
+
+let saved=localStorage.getItem("tasks");
+
+if(saved){
+tasks=JSON.parse(saved);
+}
+
+}
+
+function create(){
+
+table.innerHTML=`
+<tr>
+<th></th>
+<th>الاثنين</th>
+<th>الثلاثاء</th>
+<th>الأربعاء</th>
+<th>الخميس</th>
+<th>الجمعة</th>
+<th>السبت</th>
+<th>الأحد</th>
+</tr>
+`;
+
+createTable();
+
+}
+
+let weekInput=document.getElementById("weekName");
+
+weekInput.value=localStorage.getItem("weekName") || "";
+
+weekInput.oninput=function(){
+localStorage.setItem("weekName",weekInput.value);
+};
+
+loadTasks();
+create();
+
+</script>
+
+</body>
+</html>
